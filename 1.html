@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloknot</title>
+    <link rel="stylesheet" href="1.css">
+</head>
+<body>
+    <div class="app-header">
+        <h1>Bloknot</h1>
+        <div class="stats">Jami vazifalar: <span id="total-tasks">0</span></div>
+    </div>
+
+    <div class="kanban-board">
+        <div class="column" data-status="todo" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <h3>Qilinishi Kerak<button onclick="openModal('todo')">+</button></h3>
+            <div class="task-list" id="todo"></div>
+        </div>
+
+        <div class="column" data-status="inprogress" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <h3>Bajarilmoqda</h3>
+            <div class="task-list" id="inprogress"></div>
+        </div>
+
+        <div class="column" data-status="done" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <h3>Bajarildi</h3>
+            <div class="task-list" id="done"></div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3>Yangi vazifa</h3>
+            <input type="text" id="task-title" placeholder="Vazifa nomi...">
+            <textarea id="task-desc" placeholder="Batafsil ma'lumot..."></textarea>
+            <div class="modal-buttons">
+                <button onclick="closeModal()">Bekor qilish</button>
+                <button class="save-btn" onclick="saveTask()">Saqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="1.js"></script>
+</body>
+</html>
